@@ -70,7 +70,7 @@ class _HomePageState extends State<HomePage> {
         vibrate: true,
         androidFullScreenIntent: true,
         androidStopAlarmOnTermination: false,
-        androidStopAlarmOnDismiss: false,
+                androidStopAlarmOnDismiss: false,
         volumeSettings: const VolumeSettings.fixed(volume: 1, volumeEnforced: true),
         notificationSettings: const NotificationSettings(
           title: 'Uyg\'oning!',
