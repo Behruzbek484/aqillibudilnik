@@ -20,6 +20,7 @@ jobs:
             sed -i "/<application/i <uses-permission android:name=\"android.permission.$p\"/>" $M
           done
           sed -i 's/<activity/<activity android:showWhenLocked="true" android:turnScreenOn="true"/' $M
+      - run: sed -i 's/flutter\.compileSdkVersion/37/' android/app/build.gradle.kts
       - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
