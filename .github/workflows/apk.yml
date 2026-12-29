@@ -21,7 +21,7 @@ jobs:
           done
           sed -i 's/<activity/<activity android:showWhenLocked="true" android:turnScreenOn="true"/' $M
       - run: sed -i 's/flutter\.compileSdkVersion/37/' android/app/build.gradle.kts
-      - run: printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> android/app/build.gradle.kts
+      - run: printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n    buildTypes {\n        getByName("release") {\n            isMinifyEnabled = false\n            isShrinkResources = false\n        }\n    }\n}\n' >> android/app/build.gradle.kts
       - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
