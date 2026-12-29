@@ -6,6 +6,14 @@ import 'squat_page.dart';
 
 final navKey = GlobalKey<NavigatorState>();
 
+const background = BoxDecoration(
+  gradient: LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF251B5C), Color(0xFF6B3FA0), Color(0xFFFF9F5A)],
+  ),
+);
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -73,7 +81,7 @@ class _HomePageState extends State<HomePage> {
         volumeSettings: const VolumeSettings.fixed(volume: 1, volumeEnforced: true),
         notificationSettings: const NotificationSettings(
           title: 'Uyg\'oning!',
-          body: '10 marta o\'tirib turing',
+          body: 'Mashqni bajaring',
         ),
       ),
     );
@@ -95,30 +103,56 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final t = time;
     return Scaffold(
-      appBar: AppBar(title: const Text('Budilnik')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              t == null ? '--:--' : TimeOfDay.fromDateTime(t).format(context),
-              style: const TextStyle(fontSize: 72),
-            ),
-            const SizedBox(height: 24),
-            FilledButton(onPressed: pick, child: const Text('Vaqt qo\'yish')),
-            TextButton(
-              onPressed: () => save(DateTime.now().add(const Duration(seconds: 15))),
-              child: const Text('Sinab ko\'rish (15 soniya)'),
-            ),
-            if (t != null)
-              TextButton(
-                onPressed: () async {
-                  await Alarm.stop(1);
-                  load();
-                },
-                child: const Text('O\'chirish'),
+      body: Container(
+        decoration: background,
+        width: double.infinity,
+        padding: const EdgeInsets.all(24),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Image.asset('assets/icon.png', width: 110),
+              const SizedBox(height: 12),
+              const Text('Aqlli budilnik', style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+              const Spacer(),
+              Card(
+                color: Colors.white12,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 32),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Column(
+                      children: [
+                        Text(
+                          t == null ? '--:--' : TimeOfDay.fromDateTime(t).format(context),
+                          style: const TextStyle(fontSize: 76, fontWeight: FontWeight.w200),
+                        ),
+                        Text(t == null ? 'Budilnik o\'chiq' : 'Budilnik yoqilgan'),
+                        if (t != null)
+                          TextButton(
+                            onPressed: () async {
+                              await Alarm.stop(1);
+                              load();
+                            },
+                            child: const Text('O\'chirish'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-          ],
+              const Spacer(),
+              FilledButton.icon(
+                onPressed: pick,
+                icon: const Icon(Icons.alarm_add),
+                label: const Text('Vaqt qo\'yish'),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(60)),
+              ),
+              TextButton(
+                onPressed: () => save(DateTime.now().add(const Duration(seconds: 15))),
+                child: const Text('Sinab ko\'rish (15 soniya)', style: TextStyle(color: Colors.white)),
+              ),
+            ],
+          ),
         ),
       ),
     );

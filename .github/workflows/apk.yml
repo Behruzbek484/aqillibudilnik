@@ -20,10 +20,13 @@ jobs:
             sed -i "/<application/i <uses-permission android:name=\"android.permission.$p\"/>" $M
           done
           sed -i 's/<activity/<activity android:showWhenLocked="true" android:turnScreenOn="true"/' $M
+      - run: |
+          sed -i 's/android:label="budilnik"/android:label="Aqlli budilnik"/' android/app/src/main/AndroidManifest.xml
+          for d in android/app/src/main/res/mipmap-*dpi; do cp assets/icon.png $d/ic_launcher.png; done
       - run: sed -i 's/flutter\.compileSdkVersion/37/' android/app/build.gradle.kts
       - run: printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n    buildTypes {\n        getByName("release") {\n            isMinifyEnabled = false\n            isShrinkResources = false\n        }\n    }\n}\n' >> android/app/build.gradle.kts
-      - run: flutter build apk --release --split-per-abi
+      - run: flutter build apk --release --target-platform android-arm,android-arm64
       - uses: actions/upload-artifact@v4
         with:
           name: budilnik-apk
-          path: build/app/outputs/flutter-apk/*-release.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
