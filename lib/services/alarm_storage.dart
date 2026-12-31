@@ -69,12 +69,12 @@ class AlarmStorage {
         androidFullScreenIntent: true,
         androidStopAlarmOnTermination: false,
         volumeSettings: item.fadeIn
-            ? const VolumeSettings.fade(
+            ? VolumeSettings.fade(
                 volume: 1.0,
-                fadeDuration: Duration(seconds: 12),
+                fadeDuration: const Duration(seconds: 12),
                 volumeEnforced: true,
               )
-            : const VolumeSettings.fixed(
+            : VolumeSettings.fixed(
                 volume: 1.0,
                 volumeEnforced: true,
               ),
