@@ -42,7 +42,7 @@ jobs:
       - name: Configure Gradle SDK versions for Play Market
         run: |
           G=android/app/build.gradle.kts
-          sed -i 's/flutter\.compileSdkVersion/35/' $G
+          sed -i 's/flutter\.compileSdkVersion/37/' $G
           sed -i 's/flutter\.targetSdkVersion/35/' $G
           sed -i 's/flutter\.minSdkVersion/24/' $G
           printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n    buildTypes {\n        getByName("release") {\n            isMinifyEnabled = false\n            isShrinkResources = false\n        }\n    }\n}\n' >> $G
