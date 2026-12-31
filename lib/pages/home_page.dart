@@ -23,7 +23,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   List<AlarmItem> _alarms = [];
   WakeUpStats _stats = const WakeUpStats();
-  StreamSubscription<AlarmSet>? _ringSub;
+  StreamSubscription? _ringSub;
   bool _missionOpen = false;
   bool _permissionsMissing = false;
   int _tab = 0;

@@ -1,6 +1,5 @@
 import 'dart:math';
 import 'package:camera/camera.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
@@ -48,7 +47,6 @@ class _MissionPageState extends State<MissionPage> with SingleTickerProviderStat
   int _mathA = 0;
   int _mathB = 0;
   int _mathC = 0;
-  String _mathOp = '+';
   int _mathAnswer = 0;
   String _mathInput = '';
   bool _mathError = false;
@@ -95,20 +93,17 @@ class _MissionPageState extends State<MissionPage> with SingleTickerProviderStat
     if (_difficulty == MissionDifficulty.easy) {
       _mathA = 12 + _random.nextInt(38);
       _mathB = 11 + _random.nextInt(35);
-      _mathOp = '+';
       _mathAnswer = _mathA + _mathB;
       _mathC = 0;
     } else if (_difficulty == MissionDifficulty.medium) {
       _mathA = 4 + _random.nextInt(8);
       _mathB = 4 + _random.nextInt(8);
       _mathC = 5 + _random.nextInt(25);
-      _mathOp = '×';
       _mathAnswer = _mathA * _mathB + _mathC;
     } else {
       _mathA = 11 + _random.nextInt(9);
       _mathB = 6 + _random.nextInt(7);
       _mathC = 10 + _random.nextInt(30);
-      _mathOp = '×';
       _mathAnswer = _mathA * _mathB - _mathC;
     }
     _mathInput = '';
@@ -212,7 +207,10 @@ class _MissionPageState extends State<MissionPage> with SingleTickerProviderStat
     final rotation = InputImageRotationValue.fromRawValue(degrees) ??
         InputImageRotation.rotation270deg;
 
-    final format = InputImageFormatValue.fromRawValue(image.format.raw) ??
+    final rawFormat = image.format.raw;
+    final format = (rawFormat is int
+            ? InputImageFormatValue.fromRawValue(rawFormat)
+            : null) ??
         InputImageFormat.nv21;
 
     final Uint8List bytes;
